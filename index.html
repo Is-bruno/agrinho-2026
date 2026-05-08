@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Simulador Agrinho 2026 - Estufa de Morango</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f9f4; text-align: center; }
+        .container { max-width: 600px; margin: 50px auto; background: white; padding: 20px; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .controles { display: flex; flex-direction: column; gap: 15px; margin: 20px 0; }
+        .status { padding: 15px; border-radius: 8px; font-weight: bold; margin-top: 20px; }
+        .otimo { background-color: #d4edda; color: #155724; }
+        .alerta { background-color: #fff3cd; color: #856404; }
+        .critico { background-color: #f8d7da; color: #721c24; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🍓 Simulador de Estufa Sustentável</h1>
+    <p>Projeto Agrinho 2026: Agroforte & Sustentável</p>
+
+    <div class="controles">
+        <label>Temperatura: <span id="valTemp">20</span>°C</label>
+        <input type="range" id="temp" min="0" max="40" value="20" oninput="simular()">
+
+        <label>Umidade do Ar: <span id="valAr">60</span>%</label>
+        <input type="range" id="umidadeAr" min="0" max="100" value="60" oninput="simular()">
+
+        <label>Umidade do Solo: <span id="valSolo">50</span>%</label>
+        <input type="range" id="umidadeSolo" min="0" max="100" value="50" oninput="simular()">
+    </div>
+
+    <div id="feedback" class="status otimo">
+        Condições Ideais: O morango está crescendo forte!
+    </div>
+</div>
+
+<script>
+function simular() {
+    // Pegando os valores dos inputs
+    let t = document.getElementById('temp').value;
+    let ua = document.getElementById('umidadeAr').value;
+    let us = document.getElementById('umidadeSolo').value;
+
+    // Atualizando os números na tela
+    document.getElementById('valTemp').innerText = t;
+    document.getElementById('valAr').innerText = ua;
+    document.getElementById('valSolo').innerText = us;
+
+    let msg = "";
+    let classe = "otimo";
+
+    // Lógica de Equilíbrio (Sustentabilidade)
+    if (t > 30 || t < 10) {
+        msg = "⚠️ Alerta: Temperatura extrema! Risco de perda da safra.";
+        classe = "critico";
+    } else if (us < 40) {
+        msg = "💧 Solo muito seco. Aumente a irrigação para evitar estresse hídrico.";
+        classe = "alerta";
+    } else if (ua > 80) {
+        msg = "☁️ Umidade do ar muito alta. Risco de fungos e doenças.";
+        classe = "alerta";
+    } else {
+        msg = "🌱 Equilíbrio Perfeito: Produção sustentável e ambiente controlado!";
+        classe = "otimo";
+    }
+
+    // Aplicando o feedback
+    let box = document.getElementById('feedback');
+    box.innerText = msg;
+    box.className = "status " + classe;
+}
+</script>
+
+</body>
+</html>
